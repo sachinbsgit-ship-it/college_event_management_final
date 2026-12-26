@@ -1,0 +1,15 @@
+# Python cache and virtual environment
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Local data and secrets - never push these to GitHub
+college_events.db
+.secret_key
+.env
+
+# Editor and OS files
+.vscode/
+.DS_Store
+Thumbs.db
