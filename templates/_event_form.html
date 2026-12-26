@@ -1,0 +1,58 @@
+{# Form fields shared by the Add Event and Edit Event pages. #}
+<form method="post" class="needs-validation" novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="row g-3">
+        <div class="col-12">
+            <label class="form-label" for="event_name">Event name</label>
+            <input class="form-control" id="event_name" name="event_name" value="{{ event['event_name'] }}" minlength="3" maxlength="100" required>
+            <div class="invalid-feedback">Use 3 to 100 characters.</div>
+        </div>
+        <div class="col-12">
+            <label class="form-label" for="description">Description</label>
+            <textarea class="form-control" id="description" name="description" rows="4" minlength="10" maxlength="2000" required>{{ event['description'] }}</textarea>
+            <div class="invalid-feedback">Use at least 10 characters.</div>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label" for="category">Category</label>
+            <select class="form-select" id="category" name="category" required>
+                <option value="">Choose a category</option>
+                {% for category in categories %}
+                    <option {{ 'selected' if category == event['category'] }}>{{ category }}</option>
+                {% endfor %}
+            </select>
+            <div class="invalid-feedback">Choose a category.</div>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label" for="status">Status</label>
+            <select class="form-select" id="status" name="status" required>
+                {% for status in statuses %}
+                    <option {{ 'selected' if status == event['status'] }}>{{ status }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label" for="event_date">Date</label>
+            <input class="form-control" type="date" id="event_date" name="event_date" value="{{ event['event_date'] }}" required>
+            <div class="invalid-feedback">Pick a date.</div>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label" for="event_time">Time</label>
+            <input class="form-control" type="time" id="event_time" name="event_time" value="{{ event['event_time'] }}" required>
+            <div class="invalid-feedback">Pick a time.</div>
+        </div>
+        <div class="col-md-8">
+            <label class="form-label" for="venue">Venue</label>
+            <input class="form-control" id="venue" name="venue" value="{{ event['venue'] }}" minlength="2" maxlength="100" required>
+            <div class="invalid-feedback">Enter the venue.</div>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label" for="max_participants">Maximum participants</label>
+            <input class="form-control" type="number" id="max_participants" name="max_participants" value="{{ event['max_participants'] }}" min="1" max="10000" required>
+            <div class="invalid-feedback">Enter 1 to 10000.</div>
+        </div>
+        <div class="col-12">
+            <button class="btn btn-navy">{{ button_label }}</button>
+            <a class="btn btn-outline-secondary" href="{{ url_for('admin_dashboard') }}">Cancel</a>
+        </div>
+    </div>
+</form>

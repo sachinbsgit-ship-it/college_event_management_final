@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% from "_macros.html" import status_badge %}
+{% block title %}My Registrations{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <h1 class="section-title">My Registrations</h1>
+    {% if registrations %}
+    <div class="card panel">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead><tr><th>Event</th><th>Date &amp; Time</th><th>Venue</th><th>Status</th><th>Registered on</th><th>Actions</th></tr></thead>
+                <tbody>
+                {% for event in registrations %}
+                    <tr>
+                        <td><i class="bi {{ category_icons[event['category']] }} text-primary"></i> <strong>{{ event['event_name'] }}</strong>
+                            <div class="small text-secondary">{{ event['description']|truncate(70) }}</div></td>
+                        <td class="text-nowrap">{{ event['event_date']|nice_date }}<br>{{ event['event_time']|nice_time }}</td>
+                        <td>{{ event['venue'] }}</td>
+                        <td>{{ status_badge(event['status']) }}</td>
+                        <td class="text-nowrap">{{ event['registration_date']|nice_date }}</td>
+                        <td class="text-nowrap">
+                            <a class="btn btn-sm btn-outline-primary" href="{{ url_for('event_details', event_id=event['id']) }}">View</a>
+                            {% if event['status'] == 'Upcoming' %}
+                            <form class="d-inline" method="post" action="{{ url_for('cancel_registration', event_id=event['id']) }}" data-confirm="Cancel your registration for this event?">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <button class="btn btn-sm btn-outline-danger">Cancel</button>
+                            </form>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% else %}
+        <div class="empty-state"><i class="bi bi-ticket-perforated"></i>
+            <p>You have no registrations yet.</p>
+            <a class="btn btn-navy" href="{{ url_for('events') }}">Browse Events</a></div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,72 @@
+/* Theme colours: change these to restyle the whole site. */
+:root {
+    --navy: #0b2a5b;
+    --navy-light: #174a8c;
+    --sky: #7cc4ff;
+    --sky-soft: #e8f3ff;
+}
+
+body { background: #f5f8fc; color: #1d2939; }
+
+.bg-navy { background: var(--navy); }
+.text-sky { color: var(--sky); }
+
+.navbar .nav-link { border-radius: 8px; padding-left: .7rem; padding-right: .7rem; }
+.navbar .nav-link:hover,
+.navbar .nav-link.active { background: rgba(255, 255, 255, .12); color: #fff; }
+
+/* Buttons */
+.btn { border-radius: 8px; transition: transform .15s, background-color .2s, box-shadow .2s; }
+.btn:hover { transform: translateY(-1px); }
+.btn-navy { --bs-btn-bg: var(--navy); --bs-btn-color: #fff; --bs-btn-border-color: var(--navy);
+            --bs-btn-hover-bg: var(--navy-light); --bs-btn-hover-color: #fff; --bs-btn-hover-border-color: var(--navy-light);
+            --bs-btn-active-bg: var(--navy-light); --bs-btn-active-color: #fff; }
+.btn-sky { --bs-btn-bg: var(--sky); --bs-btn-color: var(--navy); --bs-btn-border-color: var(--sky);
+           --bs-btn-hover-bg: #a6d6ff; --bs-btn-hover-color: var(--navy); --bs-btn-hover-border-color: #a6d6ff;
+           --bs-btn-active-bg: #a6d6ff; font-weight: 600; }
+
+/* Home page */
+.hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 60%, #2b79c9 100%); margin-top: -1rem; padding: 2rem 0; }
+.hero-stat { background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .2); border-radius: 14px; padding: 1.2rem .5rem; }
+
+.section-title { color: var(--navy); font-size: 1.6rem; font-weight: 700; margin-bottom: 1.2rem; }
+
+.category-tile { display: flex; flex-direction: column; align-items: center; gap: .5rem; height: 100%; padding: 1.3rem .5rem;
+                 background: #fff; border-radius: 14px; text-align: center; text-decoration: none; color: var(--navy);
+                 font-weight: 600; box-shadow: 0 2px 10px rgba(11, 42, 91, .07); transition: all .2s; }
+.category-tile i { font-size: 1.8rem; }
+.category-tile:hover { background: var(--navy); color: #fff; transform: translateY(-4px); }
+
+/* Cards */
+.event-card, .panel, .stat-card, .auth-card, .filter-bar {
+    border: 0; border-radius: 14px; box-shadow: 0 2px 14px rgba(11, 42, 91, .08); }
+.panel { overflow: hidden; }
+.event-card { overflow: hidden; transition: transform .2s, box-shadow .2s; }
+.event-card:hover { transform: translateY(-6px); box-shadow: 0 12px 28px rgba(11, 42, 91, .18); }
+.event-card-top { display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.25rem; background: var(--sky-soft); }
+.event-card-top i { font-size: 2.2rem; color: var(--navy); }
+
+.stat-icon { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 48px; height: 48px;
+             border-radius: 12px; background: var(--sky-soft); color: var(--navy); font-size: 1.4rem; }
+
+.status-upcoming { background: #1570ef; }
+.status-ongoing { background: #dc6803; }
+.status-completed { background: #475467; }
+
+.auth-card { max-width: 440px; }
+.form-page { max-width: 800px; }
+.description { white-space: pre-line; overflow-wrap: anywhere; }
+.card-title, td { overflow-wrap: break-word; }
+.table { min-width: 720px; }
+.table .btn { white-space: nowrap; }
+.table thead th { background: var(--sky-soft); color: var(--navy); white-space: nowrap; }
+.progress-bar { background: var(--navy-light); }
+.progress.thin { height: 6px; }
+.status-select { min-width: 125px; }
+
+.activity-row { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: .7rem .5rem;
+                border-bottom: 1px solid #eef2f6; text-decoration: none; color: inherit; border-radius: 8px; }
+.activity-row:hover { background: var(--sky-soft); }
+
+.empty-state { text-align: center; padding: 3.5rem 1rem; color: #667085; }
+.empty-state i { font-size: 3rem; color: var(--navy-light); }

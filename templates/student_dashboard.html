@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% from "_macros.html" import event_card, stat_card, status_badge %}
+{% block title %}Student Dashboard{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <h1 class="section-title">Hello, {{ g.user['name'] }}</h1>
+    <div class="row g-3">
+        {{ stat_card('My registrations', mine|length, 'bi-ticket-perforated') }}
+        {{ stat_card('Registered: upcoming', counts['Upcoming'], 'bi-hourglass-split') }}
+        {{ stat_card('Registered: completed', counts['Completed'], 'bi-check2-circle') }}
+        {{ stat_card('Open for all', upcoming|length, 'bi-calendar-event') }}
+    </div>
+
+    <div class="card panel mt-4">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <h2 class="h5 mb-0">My Activities</h2>
+                <a href="{{ url_for('my_registrations') }}">View all</a>
+            </div>
+            {% for event in mine[-5:]|reverse %}
+                <a class="activity-row" href="{{ url_for('event_details', event_id=event['id']) }}">
+                    <span><i class="bi {{ category_icons[event['category']] }}"></i> {{ event['event_name'] }}
+                        <small class="text-secondary">&middot; {{ event['event_date']|nice_date }}</small></span>
+                    {{ status_badge(event['status']) }}
+                </a>
+            {% else %}
+                <p class="text-secondary mb-0">You have not registered for any event yet. <a href="{{ url_for('events') }}">Find one</a>.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <h2 class="section-title mt-5">Upcoming Events</h2>
+    <div class="row g-4">
+        {% for event in upcoming[:6] %}
+            {{ event_card(event, category_icons, event['id'] in registered_ids) }}
+        {% else %}
+            <p class="text-secondary">No upcoming events right now.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

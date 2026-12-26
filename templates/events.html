@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% from "_macros.html" import event_card %}
+{% block title %}All Events{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <h1 class="section-title">All Events</h1>
+    <form method="get" action="{{ url_for('events') }}" class="card card-body filter-bar mb-4">
+        <div class="row g-2">
+            <div class="col-md-5">
+                <label class="visually-hidden" for="search">Search by event name</label>
+                <input class="form-control" id="search" name="search" value="{{ search }}" placeholder="Search by event name">
+            </div>
+            <div class="col-md-4">
+                <label class="visually-hidden" for="category">Category</label>
+                <select class="form-select" id="category" name="category" data-auto-submit>
+                    <option value="">All categories</option>
+                    {% for category in categories %}
+                        <option value="{{ category }}" {{ 'selected' if category == selected_category }}>{{ category }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-3 d-flex gap-2">
+                <button class="btn btn-navy flex-fill"><i class="bi bi-search"></i> Search</button>
+                <a class="btn btn-outline-secondary" href="{{ url_for('events') }}">Clear</a>
+            </div>
+        </div>
+    </form>
+    <p class="text-secondary">{{ events|length }} event(s) found</p>
+    <div class="row g-4">
+        {% for event in events %}
+            {{ event_card(event, category_icons) }}
+        {% else %}
+            <div class="col-12"><div class="empty-state"><i class="bi bi-calendar-x"></i><p>No events match your search.</p></div></div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
