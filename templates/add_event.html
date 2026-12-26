@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Add Event{% endblock %}
+{% block content %}
+<div class="container mt-4 form-page">
+    <div class="card panel">
+        <div class="card-body p-4">
+            <h1 class="h3 mb-3"><i class="bi bi-plus-circle text-primary"></i> Add Event</h1>
+            {% set button_label = "Create Event" %}
+            {% include "_event_form.html" %}
+        </div>
+    </div>
+</div>
+{% endblock %}

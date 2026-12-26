@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% from "_macros.html" import status_badge %}
+{% block title %}Manage Registrations{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <h1 class="section-title">Manage Registrations</h1>
+    <div class="row g-3">
+        <div class="col-lg-5">
+            <form method="get" class="card panel card-body h-100">
+                <label class="form-label fw-semibold" for="filter_event">Show registrations for</label>
+                <div class="d-flex gap-2">
+                    <select class="form-select" id="filter_event" name="event_id" data-auto-submit>
+                        <option value="">All events</option>
+                        {% for event in all_events %}
+                            <option value="{{ event['id'] }}" {{ 'selected' if event['id'] == selected }}>{{ event['event_name'] }}</option>
+                        {% endfor %}
+                    </select>
+                    <button class="btn btn-navy">Show</button>
+                </div>
+            </form>
+        </div>
+        <div class="col-lg-7">
+            <form method="post" action="{{ url_for('admin_add_registration') }}" class="card panel card-body h-100 needs-validation" novalidate>
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <div class="fw-semibold mb-2">Register a student</div>
+                <div class="row g-2">
+                    <div class="col-md-5">
+                        <select class="form-select" name="user_id" aria-label="Student" required>
+                            <option value="">Student</option>
+                            {% for student in students %}<option value="{{ student['id'] }}">{{ student['name'] }} ({{ student['email'] }})</option>{% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-5">
+                        <select class="form-select" name="event_id" aria-label="Event" required>
+                            <option value="">Event</option>
+                            {% for event in all_events if not closed_reason(event) %}
+                                <option value="{{ event['id'] }}" {{ 'selected' if event['id'] == selected }}>{{ event['event_name'] }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-2"><button class="btn btn-navy w-100">Add</button></div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    {% for event in shown %}
+    <div class="card panel mt-4">
+        <div class="card-body d-flex flex-wrap justify-content-between gap-2">
+            <h2 class="h5 mb-0"><i class="bi {{ category_icons[event['category']] }} text-primary"></i> {{ event['event_name'] }}</h2>
+            <div>{{ status_badge(event['status']) }} <span class="badge text-bg-light">{{ event['registered'] }} / {{ event['max_participants'] }} registered</span></div>
+        </div>
+        {% if by_event.get(event['id']) %}
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead><tr><th>#</th><th>Student</th><th>Email</th><th>Registered on</th><th>Action</th></tr></thead>
+                <tbody>
+                {% for row in by_event[event['id']] %}
+                    <tr>
+                        <td>{{ loop.index }}</td><td>{{ row['name'] }}</td><td>{{ row['email'] }}</td>
+                        <td>{{ row['registration_date']|nice_date }}</td>
+                        <td>
+                            <form method="post" action="{{ url_for('admin_remove_registration', registration_id=row['id']) }}" data-confirm="Remove this student from the event?">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <button class="btn btn-sm btn-outline-danger">Remove</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+            <p class="text-secondary px-3">No students registered yet.</p>
+        {% endif %}
+    </div>
+    {% endfor %}
+
+    <div class="card panel mt-4">
+        <div class="card-body pb-0"><h2 class="h5">All Student Accounts ({{ students|length }})</h2></div>
+        <div class="table-responsive">
+            <table class="table mb-0">
+                <thead><tr><th>Name</th><th>Email</th><th>Events registered</th></tr></thead>
+                <tbody>
+                {% for student in students %}
+                    <tr><td>{{ student['name'] }}</td><td>{{ student['email'] }}</td><td>{{ student['total'] }}</td></tr>
+                {% else %}
+                    <tr><td colspan="3" class="text-secondary">No students have signed up yet.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

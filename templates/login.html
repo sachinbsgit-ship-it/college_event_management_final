@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <div class="card auth-card mx-auto">
+        <div class="card-body p-4">
+            <h1 class="h3 text-center"><i class="bi bi-shield-lock text-primary"></i> Login</h1>
+            <p class="text-center text-secondary">For students and administrators</p>
+            <form method="post" class="needs-validation" novalidate>
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <div class="mb-3">
+                    <label class="form-label" for="email">Email</label>
+                    <input class="form-control" type="email" id="email" name="email" value="{{ email }}" required>
+                    <div class="invalid-feedback">Enter your email address.</div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="password">Password</label>
+                    <div class="input-group has-validation">
+                        <input class="form-control" type="password" id="password" name="password" required>
+                        <button class="btn btn-outline-secondary" type="button" data-toggle-password="password"
+                                aria-label="Show or hide password"><i class="bi bi-eye"></i></button>
+                        <div class="invalid-feedback">Enter your password.</div>
+                    </div>
+                </div>
+                <button class="btn btn-navy w-100">Log In</button>
+            </form>
+            <p class="text-center mt-3 mb-0">New student? <a href="{{ url_for('register') }}">Create an account</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}

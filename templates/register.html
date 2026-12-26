@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <div class="card auth-card mx-auto">
+        <div class="card-body p-4">
+            <h1 class="h3 text-center"><i class="bi bi-person-plus text-primary"></i> Student Registration</h1>
+            <form method="post" class="needs-validation mt-3" novalidate>
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <div class="mb-3">
+                    <label class="form-label" for="name">Full name</label>
+                    <input class="form-control" id="name" name="name" value="{{ name }}" minlength="2" maxlength="60" required>
+                    <div class="invalid-feedback">Enter your name (at least 2 characters).</div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="email">Email</label>
+                    <input class="form-control" type="email" id="email" name="email" value="{{ email }}" maxlength="120" required>
+                    <div class="invalid-feedback">Enter a valid email address.</div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="password">Password</label>
+                    <input class="form-control" type="password" id="password" name="password" minlength="8" maxlength="128"
+                           pattern="(?=.*[A-Za-z])(?=.*[0-9]).{8,}" required>
+                    <div class="form-text">At least 8 characters, with a letter and a number.</div>
+                    <div class="invalid-feedback">The password does not meet the rule above.</div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="confirm_password">Confirm password</label>
+                    <input class="form-control" type="password" id="confirm_password" name="confirm_password" data-match="password" required>
+                    <div class="invalid-feedback">Passwords must match.</div>
+                </div>
+                <button class="btn btn-navy w-100">Create Account</button>
+            </form>
+            <p class="text-center mt-3 mb-0">Already registered? <a href="{{ url_for('login') }}">Log in</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}

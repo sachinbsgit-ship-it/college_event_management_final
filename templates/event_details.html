@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% from "_macros.html" import status_badge %}
+{% block title %}{{ event['event_name'] }}{% endblock %}
+{% block content %}
+{% set reason = closed_reason(event) %}
+{% set percent = (event['registered'] * 100 // event['max_participants']) %}
+<div class="container mt-4">
+    <a href="{{ url_for('events') }}" class="text-decoration-none"><i class="bi bi-arrow-left"></i> Back to all events</a>
+    <div class="row g-4 mt-1">
+        <div class="col-lg-8">
+            <div class="card panel h-100">
+                <div class="card-body p-4">
+                    <span class="stat-icon mb-3"><i class="bi {{ category_icons[event['category']] }}"></i></span>
+                    <h1 class="h2">{{ event['event_name'] }}</h1>
+                    <p>{{ status_badge(event['status']) }} <span class="badge text-bg-light">{{ event['category'] }}</span></p>
+                    <h2 class="h5 mt-4">About this event</h2>
+                    <p class="description">{{ event['description'] }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="card panel">
+                <div class="card-body p-4">
+                    <dl>
+                        <dt><i class="bi bi-hash"></i> Event ID</dt><dd>{{ event['id'] }}</dd>
+                        <dt><i class="bi bi-calendar3"></i> Date</dt><dd>{{ event['event_date']|nice_date }}</dd>
+                        <dt><i class="bi bi-clock"></i> Time</dt><dd>{{ event['event_time']|nice_time }}</dd>
+                        <dt><i class="bi bi-geo-alt"></i> Venue</dt><dd>{{ event['venue'] }}</dd>
+                        <dt><i class="bi bi-people"></i> Maximum participants</dt><dd>{{ event['max_participants'] }}</dd>
+                    </dl>
+                    <div class="progress" role="progressbar" aria-label="Seats filled" aria-valuenow="{{ percent }}" aria-valuemin="0" aria-valuemax="100">
+                        <div class="progress-bar" style="width: {{ percent }}%"></div>
+                    </div>
+                    <p class="small text-secondary mt-1">{{ event['max_participants'] - event['registered'] }} seat(s) left</p>
+
+                    {% if g.user and g.user['role'] == 'admin' %}
+                        <a class="btn btn-navy w-100 mb-2" href="{{ url_for('edit_event', event_id=event['id']) }}">Edit Event</a>
+                        <a class="btn btn-outline-primary w-100" href="{{ url_for('manage_registrations', event_id=event['id']) }}">View Registrations</a>
+                    {% elif is_registered %}
+                        <div class="alert alert-success"><i class="bi bi-check-circle-fill"></i> You are registered.</div>
+                        {% if event['status'] == 'Upcoming' %}
+                        <form method="post" action="{{ url_for('cancel_registration', event_id=event['id']) }}" data-confirm="Cancel your registration for this event?">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button class="btn btn-outline-danger w-100">Cancel Registration</button>
+                        </form>
+                        {% endif %}
+                    {% elif reason %}
+                        <div class="alert alert-secondary mb-0">{{ reason }}</div>
+                    {% elif g.user %}
+                        <form method="post" action="{{ url_for('register_for_event', event_id=event['id']) }}">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button class="btn btn-navy w-100"><i class="bi bi-ticket-perforated"></i> Register for Event</button>
+                        </form>
+                    {% else %}
+                        <a class="btn btn-navy w-100" href="{{ url_for('login', next=url_for('event_details', event_id=event['id'])) }}">Log in to Register</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

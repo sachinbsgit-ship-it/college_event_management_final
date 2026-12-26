@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Home{% endblock %} | CampusConnect</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap-icons/bootstrap-icons.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="d-flex flex-column min-vh-100">
+{% macro nav_link(endpoint, label, icon) %}
+<li class="nav-item">
+    <a class="nav-link {{ 'active' if request.endpoint == endpoint }}" href="{{ url_for(endpoint) }}">
+        <i class="bi {{ icon }}"></i> {{ label }}
+    </a>
+</li>
+{% endmacro %}
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-navy sticky-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="{{ url_for('index') }}">
+            <i class="bi bi-mortarboard-fill text-sky"></i> CampusConnect
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#mainNav" aria-controls="mainNav"
+                aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+                {{ nav_link('index', 'Home', 'bi-house') }}
+                {{ nav_link('events', 'All Events', 'bi-calendar-event') }}
+                {% if g.user and g.user['role'] == 'admin' %}
+                    {{ nav_link('admin_dashboard', 'Dashboard', 'bi-speedometer2') }}
+                    {{ nav_link('add_event', 'Add Event', 'bi-plus-circle') }}
+                    {{ nav_link('manage_registrations', 'Registrations', 'bi-people') }}
+                {% elif g.user %}
+                    {{ nav_link('student_dashboard', 'Dashboard', 'bi-speedometer2') }}
+                    {{ nav_link('my_registrations', 'My Registrations', 'bi-ticket-perforated') }}
+                {% else %}
+                    {{ nav_link('login', 'Login', 'bi-box-arrow-in-right') }}
+                    <li class="nav-item">
+                        <a class="btn btn-sky btn-sm ms-lg-2 my-2 my-lg-0" href="{{ url_for('register') }}">Register</a>
+                    </li>
+                {% endif %}
+                {% if g.user %}
+                    <li class="nav-item">
+                        <form method="post" action="{{ url_for('logout') }}">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button class="btn btn-outline-light btn-sm ms-lg-2 my-2 my-lg-0">
+                                <i class="bi bi-box-arrow-right"></i> Logout
+                            </button>
+                        </form>
+                    </li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-3">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        {% endfor %}
+    {% endwith %}
+</div>
+
+<main class="flex-grow-1">
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="bg-navy text-white-50 text-center py-3 mt-5">
+    <div class="container small">CampusConnect &middot; College Event Management System &middot; Git Mini-Project</div>
+</footer>
+
+<script src="{{ url_for('static', filename='vendor/bootstrap/bootstrap.bundle.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

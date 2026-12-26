@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% from "_macros.html" import event_card %}
+{% block content %}
+<section class="hero text-white">
+    <div class="container py-5">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+                <h1 class="display-5 fw-bold">Every college event, in one place.</h1>
+                <p class="lead">Discover technical fests, cultural nights, sports, workshops and hackathons, then reserve your seat in a click.</p>
+                <a class="btn btn-sky btn-lg me-2 mb-2" href="{{ url_for('events') }}"><i class="bi bi-search"></i> Explore Events</a>
+                {% if g.user %}
+                    <a class="btn btn-outline-light btn-lg mb-2" href="{{ dashboard_url() }}">Go to Dashboard</a>
+                {% else %}
+                    <a class="btn btn-outline-light btn-lg mb-2" href="{{ url_for('register') }}">Create Student Account</a>
+                {% endif %}
+            </div>
+            <div class="col-lg-5">
+                <div class="row g-3 text-center">
+                    <div class="col-4"><div class="hero-stat"><div class="h2">{{ totals['events'] }}</div>Events</div></div>
+                    <div class="col-4"><div class="hero-stat"><div class="h2">{{ totals['students'] }}</div>Students</div></div>
+                    <div class="col-4"><div class="hero-stat"><div class="h2">{{ totals['registrations'] }}</div>Sign-ups</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container mt-5">
+    <h2 class="section-title">Featured Events</h2>
+    <div class="row g-4">
+        {% for event in featured %}
+            {{ event_card(event, category_icons) }}
+        {% else %}
+            <p class="text-secondary">No events are scheduled yet. Please check back soon.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="container mt-5">
+    <h2 class="section-title">Browse by Category</h2>
+    <div class="row g-3">
+        {% for category in categories %}
+        <div class="col-6 col-md-3">
+            <a class="category-tile" href="{{ url_for('events', category=category) }}">
+                <i class="bi {{ category_icons[category] }}"></i>
+                <span>{{ category }}</span>
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
